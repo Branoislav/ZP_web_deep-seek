@@ -10,6 +10,11 @@
 - **Prisma** is the ORM and migration tool.
 - `prisma/schema.prisma` is the **single source of truth** for the data model.
   Never describe the schema anywhere else as if it were authoritative.
+- The Prisma examples below target the classic `prisma-client-js` generator and the
+  `@prisma/client` import. Prisma is versioned **independently of Next.js**, so the
+  Next.js caveat in `AGENTS.md` does **not** apply here — but still **match the installed
+  Prisma version**: if `prisma init` generated a custom client output (a newer Prisma
+  default), adjust the `generator` block and import paths accordingly.
 
 ## Schema (canonical)
 
