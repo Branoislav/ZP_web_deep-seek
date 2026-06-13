@@ -22,21 +22,21 @@ export function NavBar() {
             href={href}
             className={
               isActive
-                ? "text-[--color-accent] font-medium"
-                : "text-[--color-muted] hover:text-[--color-text] transition-colors"
+                ? "text-[var(--color-accent)] font-medium"
+                : "text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
             }
           >
             {label}
           </Link>
         );
       })}
-      <span className="text-[--color-border] select-none">·</span>
+      <span className="text-[var(--color-border)] select-none">·</span>
       <Link
         href="/4"
         className={
           pathname === "/4"
-            ? "text-[--color-accent]"
-            : "text-[--color-muted] hover:text-[--color-text] transition-colors"
+            ? "text-[var(--color-accent)]"
+            : "text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
         }
         aria-label="Admin"
       >

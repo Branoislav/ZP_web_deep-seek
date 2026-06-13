@@ -72,14 +72,13 @@ export function AdminContent() {
     <div className="flex flex-col gap-8">
       <div className="flex items-end gap-3">
         <div className="flex-1">
-          <label className="text-sm text-[--color-muted] mb-1 block">
+          <label className="text-sm text-[var(--color-muted)] mb-1 block">
             Control
           </label>
           <select
             value={selectedKey}
             onChange={(e) => setSelectedKey(e.target.value)}
-            size={Math.min(controls.length, 8)}
-            className="w-full rounded-[6px] border border-[--color-border] bg-[--color-surface] text-[--color-text] text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[--color-accent]"
+            className="w-full rounded-[6px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
           >
             {controls.map((c) => (
               <option key={c.key} value={c.key}>
@@ -91,23 +90,23 @@ export function AdminContent() {
         <button
           onClick={handleToggle}
           disabled={!selectedKey}
-          className="h-11 px-5 rounded-[6px] border border-[--color-accent] text-[--color-accent] text-sm font-medium bg-transparent hover:bg-[--color-accent]/10 focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:ring-offset-2 focus:ring-offset-[--color-bg] disabled:text-[--color-muted] disabled:border-[--color-border] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
+          className="h-11 px-5 rounded-[6px] border border-[var(--color-accent)] text-[var(--color-accent)] text-sm font-medium bg-transparent hover:bg-[var(--color-accent)]/10 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-offset-2 focus:ring-offset-[var(--color-bg)] disabled:text-[var(--color-muted)] disabled:border-[var(--color-border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
         >
           Toggle
         </button>
       </div>
 
       <div>
-        <h2 className="text-sm font-medium text-[--color-muted] mb-3">
+        <h2 className="text-sm font-medium text-[var(--color-muted)] mb-3">
           Event log
         </h2>
         {logs.length === 0 ? (
-          <p className="text-sm text-[--color-muted] italic">No events yet</p>
+          <p className="text-sm text-[var(--color-muted)] italic">No events yet</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[--color-muted] border-b border-[--color-border]">
+                <tr className="text-[var(--color-muted)] border-b border-[var(--color-border)]">
                   <th className="text-left font-medium py-2 pr-3">ID</th>
                   <th className="text-left font-medium py-2 pr-3">Time</th>
                   <th className="text-left font-medium py-2 pr-3">Type</th>
@@ -119,10 +118,10 @@ export function AdminContent() {
                 {logs.map((log) => (
                   <tr
                     key={log.id}
-                    className="border-b border-[--color-border] last:border-0"
+                    className="border-b border-[var(--color-border)] last:border-0"
                   >
-                    <td className="py-2 pr-3 text-[--color-muted]">{log.id}</td>
-                    <td className="py-2 pr-3 text-[--color-muted] whitespace-nowrap">
+                    <td className="py-2 pr-3 text-[var(--color-muted)]">{log.id}</td>
+                    <td className="py-2 pr-3 text-[var(--color-muted)] whitespace-nowrap">
                       {new Date(log.createdAt).toLocaleTimeString()}
                     </td>
                     <td className="py-2 pr-3">{log.type}</td>

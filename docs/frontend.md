@@ -77,9 +77,9 @@ This is rendering backend truth. It is **not** the frontend deciding policy.
 
 ## Admin page (page 4)
 - Client component. Fetch `GET /api/logs` (all logs) and `GET /api/controls`.
-- A scrollable `<select>` listing **all** controls (by `key`), plus a **toggle** button →
-  `POST /api/controls/toggle` with the selected `key`. After toggling, refetch controls
-  **and** logs.
+- A normal dropdown `<select>` (click-to-open, no `size` prop) listing **all**
+  controls (by `key`), plus a **toggle** button → `POST /api/controls/toggle`
+  with the selected `key`. After toggling, refetch controls **and** logs.
 - A table rendering all logs (`id`, `createdAt`, `type`, `page`, `controlKey`).
 
 ## Styling

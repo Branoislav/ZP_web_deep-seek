@@ -160,9 +160,9 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
     router.push(`/${nextPage(pageNum)}`);
   }
 
-  function btnClass(base: string) {
-    return `${base} ${pageHasError ? "text-[--color-error] border-[--color-error]" : ""}`;
-  }
+  const errorBtnClass = pageHasError
+    ? "text-[var(--color-error)] border-[var(--color-error)]"
+    : "";
 
   return (
     <div className="flex flex-col gap-8">
@@ -170,27 +170,21 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
         <button
           onClick={goLeft}
           disabled={leftBtnControl?.disabled}
-          className={btnClass(
-            "flex-1 h-11 px-4 rounded-[6px] border border-[--color-border] text-[--color-text] text-sm font-medium bg-transparent hover:bg-[--color-surface] focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:ring-offset-2 focus:ring-offset-[--color-bg] disabled:text-[--color-muted] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          )}
+          className={`flex-1 h-11 px-4 rounded-[6px] border border-[var(--color-border)] text-[var(--color-text)] text-sm font-medium bg-transparent hover:bg-[var(--color-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-offset-2 focus:ring-offset-[var(--color-bg)] disabled:text-[var(--color-muted)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors ${errorBtnClass}`}
         >
           ← Prev
         </button>
         <button
           onClick={handleSubmit}
           disabled={submitControl?.disabled}
-          className={btnClass(
-            "flex-1 h-11 px-4 rounded-[6px] border border-[--color-accent] text-[--color-accent] text-sm font-medium bg-transparent hover:bg-[--color-accent]/10 focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:ring-offset-2 focus:ring-offset-[--color-bg] disabled:text-[--color-muted] disabled:border-[--color-border] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          )}
+          className={`flex-1 h-11 px-4 rounded-[6px] border border-[var(--color-accent)] text-[var(--color-accent)] text-sm font-medium bg-transparent hover:bg-[var(--color-accent)]/10 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-offset-2 focus:ring-offset-[var(--color-bg)] disabled:text-[var(--color-muted)] disabled:border-[var(--color-border)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors ${errorBtnClass}`}
         >
           Submit
         </button>
         <button
           onClick={goRight}
           disabled={rightBtnControl?.disabled}
-          className={btnClass(
-            "flex-1 h-11 px-4 rounded-[6px] border border-[--color-border] text-[--color-text] text-sm font-medium bg-transparent hover:bg-[--color-surface] focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:ring-offset-2 focus:ring-offset-[--color-bg] disabled:text-[--color-muted] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          )}
+          className={`flex-1 h-11 px-4 rounded-[6px] border border-[var(--color-border)] text-[var(--color-text)] text-sm font-medium bg-transparent hover:bg-[var(--color-surface)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-offset-2 focus:ring-offset-[var(--color-bg)] disabled:text-[var(--color-muted)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors ${errorBtnClass}`}
         >
           Next →
         </button>
@@ -198,7 +192,7 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
 
       <div className="flex flex-col gap-4">
         <div>
-          <label className="text-sm text-[--color-muted] mb-1 block">Text 1</label>
+          <label className="text-sm text-[var(--color-muted)] mb-1 block">Text 1</label>
           <input
             type="text"
             value={text1}
@@ -207,11 +201,11 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
             placeholder={
               field1Control?.disabled ? "Disabled" : `Type "${ERROR_SENTINEL}" for error`
             }
-            className="w-full h-11 px-3 rounded-[6px] border border-[--color-border] bg-[--color-surface] text-[--color-text] text-sm placeholder:text-[--color-muted] focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:border-[--color-accent] read-only:text-[--color-muted] read-only:opacity-60 transition-colors"
+            className="w-full h-11 px-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] text-sm placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] read-only:text-[var(--color-muted)] read-only:opacity-60 transition-colors"
           />
         </div>
         <div>
-          <label className="text-sm text-[--color-muted] mb-1 block">Text 2</label>
+          <label className="text-sm text-[var(--color-muted)] mb-1 block">Text 2</label>
           <input
             type="text"
             value={text2}
@@ -220,24 +214,24 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
             placeholder={
               field2Control?.disabled ? "Disabled" : `Type "${ERROR_SENTINEL}" for error`
             }
-            className="w-full h-11 px-3 rounded-[6px] border border-[--color-border] bg-[--color-surface] text-[--color-text] text-sm placeholder:text-[--color-muted] focus:outline-none focus:ring-2 focus:ring-[--color-accent] focus:border-[--color-accent] read-only:text-[--color-muted] read-only:opacity-60 transition-colors"
+            className="w-full h-11 px-3 rounded-[6px] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] text-sm placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] read-only:text-[var(--color-muted)] read-only:opacity-60 transition-colors"
           />
         </div>
       </div>
 
       <div>
-        <h2 className="text-sm font-medium text-[--color-muted] mb-3">
+        <h2 className="text-sm font-medium text-[var(--color-muted)] mb-3">
           Entries (page {pageNum})
         </h2>
         {tableDisabled ? (
-          <p className="text-sm text-[--color-muted] italic">Content hidden</p>
+          <p className="text-sm text-[var(--color-muted)] italic">Content hidden</p>
         ) : entriesData.entries.length === 0 ? (
-          <p className="text-sm text-[--color-muted] italic">No entries yet</p>
+          <p className="text-sm text-[var(--color-muted)] italic">No entries yet</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[--color-muted] border-b border-[--color-border]">
+                <tr className="text-[var(--color-muted)] border-b border-[var(--color-border)]">
                   <th className="text-left font-medium py-2 pr-4">#</th>
                   <th className="text-left font-medium py-2 pr-4">Text 1</th>
                   <th className="text-left font-medium py-2">Text 2</th>
@@ -247,9 +241,9 @@ export function SubpageContent({ pageNum }: { pageNum: number }) {
                 {entriesData.entries.map((entry) => (
                   <tr
                     key={entry.id}
-                    className="border-b border-[--color-border] last:border-0"
+                    className="border-b border-[var(--color-border)] last:border-0"
                   >
-                    <td className="py-2 pr-4 text-[--color-muted]">{entry.id}</td>
+                    <td className="py-2 pr-4 text-[var(--color-muted)]">{entry.id}</td>
                     <td className="py-2 pr-4">{entry.text1}</td>
                     <td className="py-2">{entry.text2}</td>
                   </tr>
