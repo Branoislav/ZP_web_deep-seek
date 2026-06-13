@@ -1,0 +1,36 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+/// Registry of every controllable UI element + its global "disabled" state.
+model Control {
+  key      String  @id
+  type     String
+  disabled Boolean @default(false)
+
+  logs Log[]
+}
+
+/// Submitted content of the two text fields. One row per submit (append).
+model Entry {
+  id    Int    @id @default(autoincrement())
+  page  Int
+  text1 String
+  text2 String
+}
+
+/// Append-only event log.
+model Log {
+  id         Int      @id @default(autoincrement())
+  createdAt  DateTime @default(now())
+  type       String
+  page       Int
+  controlKey String?
+
+  control Control? @relation(fields: [controlKey], references: [key], onDelete: Restrict)
+}

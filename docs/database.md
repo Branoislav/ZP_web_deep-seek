@@ -7,25 +7,27 @@
 ## Stack
 
 - **SQLite** is the database.
-- **Prisma** is the ORM and migration tool.
+- **Prisma 7** is the ORM and migration tool.
 - `prisma/schema.prisma` is the **single source of truth** for the data model.
   Never describe the schema anywhere else as if it were authoritative.
-- The Prisma examples below target the classic `prisma-client-js` generator and the
-  `@prisma/client` import. Prisma is versioned **independently of Next.js**, so the
-  Next.js caveat in `AGENTS.md` does **not** apply here — but still **match the installed
-  Prisma version**: if `prisma init` generated a custom client output (a newer Prisma
-  default), adjust the `generator` block and import paths accordingly.
+- Prisma 7 requires a **driver adapter** (`@prisma/adapter-better-sqlite3` + `better-sqlite3`)
+  and a **config file** (`prisma.config.mjs`). The `url` is no longer in the schema —
+  it lives in the config file and the adapter instantiation.
+- The generated client is output to `lib/generated/prisma/` (custom path). Import from
+  `@/lib/generated/prisma/client`, **not** `@prisma/client`.
+- `prisma.config.mjs` (project root) configures the CLI: schema path, migration dir,
+  seed command, and database URL.
 
 ## Schema (canonical)
 
 ```prisma
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
 }
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
 }
 
 /// Registry of every controllable UI element + its global "disabled" state.
@@ -56,6 +58,36 @@ model Log {
   control Control? @relation(fields: [controlKey], references: [key], onDelete: Restrict)
 }
 ```
+
+### Prisma 7 differences from earlier versions
+
+- `datasource.url` is **removed** from the schema — configure it in `prisma.config.mjs`.
+- Generator `provider` changed from `"prisma-client-js"` to `"prisma-client"`.
+- A custom `output` path is set (`lib/generated/prisma`) — adjust imports accordingly.
+- `PrismaClient` requires an `adapter` — see *Prisma Client access* below.
+- The `prisma` key in `package.json` is **not supported** — use `prisma.config.mjs` instead.
+
+## Prisma config (`prisma.config.mjs`)
+
+```mjs
+// prisma.config.mjs — project root
+import "dotenv/config";
+import { defineConfig, env } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: {
+    path: "prisma/migrations",
+    seed: "npx tsx prisma/seed.ts",
+  },
+  datasource: {
+    url: env("DATABASE_URL"),
+  },
+});
+```
+
+- The `datasource.url` here is used by `prisma migrate` and `prisma db seed`.
+- The CLI always loads this file; if `DATABASE_URL` is missing, commands fail.
 
 ## Conventions
 
@@ -93,14 +125,23 @@ model Log {
 ## Prisma Client access
 - Use a **single shared** `PrismaClient` via `lib/prisma.ts`. Next.js dev
   hot-reload otherwise opens too many connections.
+- Prisma 7 requires a **driver adapter** — pass it to the constructor.
 
 ```ts
 // lib/prisma.ts
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "./generated/prisma/client";
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-export const prisma = globalForPrisma.prisma ?? new PrismaClient();
+function createPrismaClient() {
+  const adapter = new PrismaBetterSqlite3({
+    url: process.env.DATABASE_URL ?? "file:./dev.db",
+  });
+  return new PrismaClient({ adapter });
+}
+
+export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 ```
@@ -115,10 +156,15 @@ if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 - Run `npx prisma generate` after schema changes if the client is not
   regenerated automatically.
 - Do **not** use `prisma db push` for committed schema changes (prototyping only).
+- The Prisma CLI reads `prisma.config.mjs` — flags like `--schema` and `--url`
+  are **removed** in Prisma 7.
 
 ## Seeding
 - `prisma/seed.ts` seeds the full `Control` registry: one row per controllable
   element across pages 1–3, `disabled = false`.
+- The seed is configured in `prisma.config.mjs` (field `migrations.seed`).
+- Run via `npx prisma db seed`.
+- The seed file loads `dotenv/config` and uses the same adapter pattern as `lib/prisma.ts`.
 - The seed is the source of truth for which elements exist — the admin select
   reads the list of controls from this table.
 - Controls must exist before any `Log` can reference them (FK). Seed first.
