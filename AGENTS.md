@@ -21,7 +21,7 @@ and an **event log**, across four pages.
 
 - **Subpages 1–3** (content). Each shows, as page content:
   - 3 buttons: **left** = previous page (cyclic, 1←3), **right** = next page
-    (cyclic, 3→1), **middle** = **submit** (submits both text fields as an entry).
+    (cyclic, 3→1), **middle** = **submit** (saves both text fields as an entry).
   - 2 text fields → persisted as `text1` / `text2`.
   - 1 table → lists **this page's entries**.
 - **Admin (page 4):** a table of **all logs**, a scrollable `<select>` of controllable
@@ -62,6 +62,7 @@ Detailed conventions live in these files and are loaded as rules via `opencode.j
 - **`docs/database.md`** — Prisma/SQLite schema, migrations, seeding, relations.
 - **`docs/backend.md`** — Route Handlers, enforcement, validation, logging.
 - **`docs/frontend.md`** — components, polling, ERROR surfacing, nav bar, reflecting state.
+- **`docs/design.md`** — visual language: palette, typography, layout, components, responsive.
 
 # Data model (summary — full schema in `docs/database.md`)
 
