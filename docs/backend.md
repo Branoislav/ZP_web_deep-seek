@@ -29,6 +29,10 @@ ERROR sentinel server-side, regardless of what the frontend shows.
 ### `GET /api/controls`
 - Returns the full control registry: `[{ key, type, disabled }]`.
 - Polled by the frontend (every `POLL_INTERVAL_MS`). Read-only, no logging.
+- **Must not be cached** — every poll has to see the live `disabled` state. Render the
+  route dynamically (e.g. `export const dynamic = "force-dynamic"`, or respond with
+  `Cache-Control: no-store`); verify the exact mechanism against the bundled Next.js 16
+  docs. The same applies to the other read endpoints (`/api/entries`, `/api/logs`).
 
 ### `POST /api/controls/toggle`
 - Body: `{ key }`. Flips `disabled` for that control (`disabled = !disabled`).
@@ -60,7 +64,9 @@ ERROR sentinel server-side, regardless of what the frontend shows.
 - Writes the `ERROR` log. Returns `201`.
 
 ### `GET /api/logs`
-- Returns **all** logs (newest first) for the admin table. Read-only.
+- Returns **all** logs for the admin table, **newest first**. Read-only.
+- Order by timestamp descending, with `id` as a deterministic tie-breaker (timestamps
+  can collide at the same millisecond): `orderBy: [{ createdAt: "desc" }, { id: "desc" }]`.
 
 ## Enforcement summary
 - Enforced here (requests reach the backend): **submit** (disabled + sentinel) and

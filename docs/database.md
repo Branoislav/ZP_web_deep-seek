@@ -75,6 +75,9 @@ model Log {
   never hard-code raw strings in queries or comparisons.
 - `Control.type`: `"button"` | `"textfield"` | `"table"`.
 - `Log.type`: `"ERROR"` | `"ENTRY_CREATED"` | `"CONTROL_ENABLED"` | `"CONTROL_DISABLED"`.
+- The `Log.type` value `ERROR` is **not** the field sentinel: the sentinel marks a
+  field's *content*, this marks an *event kind*. They are separate named constants that
+  merely share the string `"ERROR"` — see `AGENTS.md` → *The ERROR sentinel*.
 
 ### Page numbering
 - `1..3` = content subpages, `4` = admin. Used by `Entry.page` and `Log.page`.

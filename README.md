@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Control System & Event Log
 
-## Getting Started
+A small Next.js app demonstrating a **backend-driven global control system**
+(disable UI elements centrally) and an **append-only event log**, across four pages.
 
-First, run the development server:
+The backend is the single source of truth and the single enforcer of policy; the
+frontend reflects state and reports intent — it never enforces policy from its own
+detections. See `AGENTS.md` for the architecture and `docs/` for the layer rules.
+
+## What it does
+
+- **Subpages 1–3** (content). Each shows, as page content:
+  - 3 buttons: **left** = previous page (cyclic), **right** = next page (cyclic),
+    **middle** = **submit** (saves both text fields as an entry).
+  - 2 text fields → persisted as `text1` / `text2`.
+  - 1 table → lists **this page's entries**.
+- **Admin (page 4):** a table of **all logs**, a scrollable `<select>` of controllable
+  components, and a **toggle** button to flip the selected component's `disabled` state.
+- **Nav bar** on every page: links to pages 1–3 + a shield icon to admin. The nav bar
+  is **not** controllable and never turns red.
+
+Two disable mechanisms are kept separate: persistent **global controls**
+(backend-owned, toggled on admin) and the transient **ERROR** state (frontend-surfaced
+when a text field equals the sentinel `"ERROR"`; the backend independently rejects such
+a submit).
+
+## Stack
+
+- **Next.js 16.2.9** (App Router) · **React 19.2.4** · **Tailwind CSS v4**
+- **TypeScript 5.x** · **ESLint 9.x**
+- **Prisma** ORM over **SQLite**
+- **Geist** font via `next/font`
+
+> This is **not** the Next.js you may know — it has breaking changes. Read the bundled
+> guides in `node_modules/next/dist/docs/` before writing routing, route handlers, or
+> navigation. See `AGENTS.md`.
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Set up the database (SQLite via Prisma — `DATABASE_URL` is read from `.env`):
+
+```bash
+npx prisma migrate dev   # apply migrations
+npx prisma db seed       # seed the Control registry (pages 1–3)
+```
+
+Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start the dev server     |
+| `npm run build` | Production build         |
+| `npm run start` | Serve the built app      |
+| `npm run lint`  | Run ESLint               |
 
-## Learn More
+No test framework is configured — do not add test dependencies or test files.
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — App Router routes (pages 1–3, admin) and `app/api/<...>/route.ts` handlers.
+- `lib/` — Prisma singleton (`lib/prisma.ts`) and shared constants (`lib/constants`).
+- `prisma/` — `schema.prisma` (source of truth), migrations, and `seed.ts`.
+- `docs/` — layer rules: `database.md`, `backend.md`, `frontend.md`, `design.md`.

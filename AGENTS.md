@@ -20,8 +20,10 @@ A small app demonstrating a **global control system** (disable elements centrall
 and an **event log**, across four pages.
 
 - **Subpages 1–3** (content). Each shows, as page content:
-  - 3 buttons: **left** = previous page (cyclic, 1←3), **right** = next page
-    (cyclic, 3→1), **middle** = **submit** (saves both text fields as an entry).
+  - 3 buttons: **left** = previous page, **right** = next page, **middle** =
+    **submit** (saves both text fields as an entry). Navigation is **cyclic** — the
+    page index **wraps around**: from page 1, **left** goes to page 3; from page 3,
+    **right** goes to page 1.
   - 2 text fields → persisted as `text1` / `text2`.
   - 1 table → lists **this page's entries**.
 - **Admin (page 4):** a table of **all logs**, a scrollable `<select>` of controllable
@@ -54,6 +56,10 @@ intent — it never enforces policy from its own detections.
   it in both the frontend and backend. Never re-type the literal in components/handlers.
 - When a field becomes equal to the sentinel: colour that subpage's three content
   buttons red (live), and send **one** log (edge-triggered — once per occurrence).
+- **Do not confuse two things that share the string `"ERROR"`:** the field **sentinel**
+  (a field's *content* equals `"ERROR"`) and the `Log.type` value `ERROR` (an *event
+  kind*). They are **separate named constants** that happen to have the same value —
+  keep them distinct, never collapse them into one.
 
 # Layer rules (authoritative — follow them)
 

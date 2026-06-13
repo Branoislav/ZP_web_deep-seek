@@ -17,7 +17,7 @@ Import all of these from `lib/constants`; never inline the literals:
 - the ERROR sentinel + `isError(value)`,
 - the `Control.type` / `Log.type` string values,
 - `POLL_INTERVAL_MS` (3000),
-- a control-key helper, e.g. `controlKey(page, element)` → `"page{page}.{element}"`.
+- a control-key helper, `makeControlKey(page, element)` → `"page{page}.{element}"`.
 
 ## Pages
 - Subpages **1–3** (content) + **admin = 4**. A shared **nav bar** appears on every page.
@@ -40,7 +40,9 @@ Render the backend's persistent `Control.disabled` state; the backend still enfo
 This is rendering backend truth. It is **not** the frontend deciding policy.
 
 ## The three content buttons (per subpage)
-- **left** = previous page, cyclic (`1 ← 3`); **right** = next page, cyclic (`3 → 1`) — via navigation.
+- **left** = previous page, **right** = next page — via navigation. Both are **cyclic**:
+  the page index **wraps around** at the ends — from page 1, **left** goes to page 3;
+  from page 3, **right** goes to page 1.
 - **middle** = **submit** → `POST /api/entries` with `{ page, text1, text2 }`.
 - Each button **reflects its own** control's disabled state (above).
 - All three turn **red** when the page is in the ERROR state (below). The nav bar does not.
@@ -49,16 +51,12 @@ This is rendering backend truth. It is **not** the frontend deciding policy.
 - `pageHasError = isError(text1) || isError(text2)`.
 - When `pageHasError`, apply the **red** style to the three content buttons only.
 - Buttons stay **clickable** — the frontend never blocks on its own ERROR detection.
-- **Edge-triggered log, per field** — fire exactly once on the `false → true` edge by
-  depending on the boolean, not the text:
-
-```tsx
-const hasError = isError(value);
-
-useEffect(() => {
-  if (hasError) reportErrorLog(page, fieldKey); // POST /api/logs/error
-}, [hasError]); // depends on the boolean → runs only when it flips, not on every keystroke
-```
+- **Edge-triggered log, per field** — the ERROR log (`POST /api/logs/error`) must fire
+  **exactly once** on the `false → true` transition of `isError(value)`, i.e. when the
+  field *becomes* the sentinel — **not** on every keystroke while it stays `"ERROR"`, and
+  **not** again until it leaves and re-enters the ERROR state. Drive this off the boolean
+  result of `isError`, not the raw text. Choose an idiomatic React 19 implementation that
+  satisfies this **and** the project's ESLint config (do not leave a deps-rule violation).
 
 - **Submit under ERROR:** still fire the request; the backend rejects it (`422`).
   Handle any non-2xx submit **silently** — do not append a row, do not show an extra
