@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { LOG_TYPES } from "@/lib/constants";
+import { CONTROL_TYPES, LOG_TYPES } from "@/lib/constants";
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -16,6 +16,10 @@ export async function POST(request: Request) {
   const control = await prisma.control.findUnique({ where: { key: controlKey } });
   if (!control) {
     return Response.json({ error: "INVALID_CONTROL_KEY" }, { status: 400 });
+  }
+
+  if (control.type !== CONTROL_TYPES.TEXTFIELD) {
+    return Response.json({ error: "NOT_A_TEXTFIELD" }, { status: 400 });
   }
 
   await prisma.log.create({
