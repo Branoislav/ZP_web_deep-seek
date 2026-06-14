@@ -32,10 +32,6 @@ a submit).
 - **Prisma 7** ORM over **SQLite** (driver adapter: `@prisma/adapter-better-sqlite3`)
 - **Geist** font via `next/font`
 
-> This is **not** the Next.js you may know — it has breaking changes. Read the bundled
-> guides in `node_modules/next/dist/docs/` before writing routing, route handlers, or
-> navigation.
-
 ## Getting started
 
 Install dependencies:
